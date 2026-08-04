@@ -1,0 +1,32 @@
+.hero {
+  padding: 4rem 0;
+}
+.content {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.text {
+  flex: 1;
+}
+.lead {
+  color: var(--stone-brown);
+  margin-top: 0.5rem;
+}
+.actions {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+.actions a {
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  display: inline-block;
+}
+.avatar {
+  flex: 0 0 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
