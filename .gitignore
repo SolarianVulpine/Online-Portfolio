@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+exampleInstructions.md
+assignmentInstructions.md
+assignmentInfo.md
+DeveloperGuide.md
+DeveloperOutline.md
+INSTRUCTIONS.md
