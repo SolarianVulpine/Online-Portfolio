@@ -1,8 +1,7 @@
-# Portfolio setup and deployment
+# Portfolio setup and AWS deployment
 
-This project is a React + TypeScript single-page portfolio built with Vite,
-Tailwind CSS, and shadcn/ui-style components. The reusable Button component is
-in `src/components/ui/button.tsx`.
+This React + TypeScript portfolio is a static site built with Vite. It needs no
+application server or database. The production files are written to `dist/`.
 
 ## Run locally
 
@@ -13,8 +12,7 @@ npm install
 npm run dev
 ```
 
-Vite prints a local URL (usually `http://localhost:5173`). Before publishing,
-run the production checks:
+Before publishing, run the checks and build:
 
 ```powershell
 npm run lint
@@ -22,95 +20,125 @@ npm run build
 npm run preview
 ```
 
-The optimized static site is written to `dist/`.
+## Review before publishing
 
-## Finish the portfolio assignment
+- The Workshop project has no screenshot or live demo yet. Its card uses a
+  clearly labeled placeholder.
+- The resume PDF is a draft. Replace `public/resume.pdf` with the approved
+  version before launch.
+- Contact currently links to GitHub. Add a public email or another professional
+  contact method if desired.
+- The fonts are loaded from Google Fonts in `src/index.css`. Self-host them if
+  the site needs to avoid third-party font requests.
 
-The site now uses Torin Teale's name and the provided portrait at
-`src/assets/personalPhoto.jpg`. The color palette is sunrise-inspired and the
-main typeface is Atkinson Hyperlegible, selected for readability. The project
-cards still contain the generated sample project content and decorative
-artwork; replace these with real projects and screenshots before submission.
+## AWS assignment deployment: S3 + CloudFront
 
-The draft resume PDF is served from `public/resume.pdf`. The portfolio now
-features the three projects listed in `portfolioProjects/`, links to their
-GitHub READMEs, and the live Name2RGB Web Launch demo. The GitHub profile is
-used for contact. `The Workshop E-Commerce Project` still needs a real
-screenshot before the assignment is ready to submit.
+The class exercise first hosts the site publicly on S3, then adds CloudFront
+with Origin Access Control (OAC), and finally blocks direct public S3 access.
+Follow the class sequence and any school account policies. After the security
+step, visitors should use the CloudFront URL, not the S3 website endpoint.
 
-- Add the e-commerce screenshot to `src/assets/` and add it to the
-  `screenshots` list for that project in `src/App.tsx`. Keep its alternative
-  text descriptive.
-- Add any additional deployed project URLs to the corresponding project
-  records in `src/App.tsx`.
-- If you want to share a public email or another professional profile, add it
-  to the Contact section and footer in `src/App.tsx`.
-- Replace `public/resume.pdf` with the latest draft when it is updated. The
-  Resume section already provides a download link to this file.
-- Update the display name and description in `index.html` if your preferred
-  professional title changes.
+This is a React/Vite site, so publish the complete production build from
+`dist/`—not the source files and not only `index.html` and a stylesheet. The
+build contains the generated JavaScript/CSS bundles and required images, fonts,
+resume, and other public files.
 
-The Google Fonts import in `src/index.css` loads Atkinson Hyperlegible and DM
-Mono. If the site must work without third-party font requests, self-host the
-font files and update the CSS import.
+### Confirm the AWS CLI profile
 
-The UI uses the shadcn/ui convention of owning and styling components in the
-project rather than relying on a hosted component runtime. Keep reusable
-components under `src/components/ui/`.
-
-## Deploy to AWS (S3 + CloudFront)
-
-This is a static site: it needs no server or database. A private S3 bucket
-behind CloudFront is a good production setup. It supports HTTPS, custom domains,
-and edge caching without making the bucket public. No AWS resources are created
-or deployed automatically by this repository.
-
-### One-time AWS setup
-
-1. Create an AWS account and configure the AWS CLI locally with an IAM identity
-   limited to the required S3 bucket and CloudFront distribution. Do not put
-   AWS keys in this repository or in client-side environment variables.
-2. Create a uniquely named S3 bucket in your preferred region. Keep **Block all
-   public access** enabled and do not enable public website hosting.
-3. Request a public certificate for your domain in AWS Certificate Manager
-   (**us-east-1**, required by CloudFront). Complete its DNS validation.
-4. Create a CloudFront distribution with the S3 bucket as its origin. Use
-   **Origin Access Control (OAC)** so only CloudFront can read the private
-   bucket. Set the default root object to `index.html`, enable HTTPS, and attach
-   the certificate and domain name if you have them.
-5. If you later add client-side routes, configure CloudFront custom error
-   responses for S3 `403` and `404` to return `/index.html` with response code
-   `200`. The current one-page site does not require this routing fallback.
-6. If using Route 53, add the CloudFront alias record for the domain and
-   `www` hostname you configured. Otherwise, follow your DNS provider's
-   instructions for CloudFront.
-
-### Publish and update
-
-Build locally and set the bucket name and distribution ID for the current
-PowerShell session:
+Use AWS CLI v2. On Windows, if PowerShell selects v1 instead, put the v2
+installation first in this PowerShell window:
 
 ```powershell
-npm run build
-$env:S3_BUCKET = "your-unique-bucket-name"
-$env:CLOUDFRONT_DISTRIBUTION_ID = "E1234567890ABC"
-aws sts get-caller-identity
-aws s3 sync .\dist "s3://$env:S3_BUCKET/" --delete --cache-control "public,max-age=300"
-aws cloudfront create-invalidation --distribution-id $env:CLOUDFRONT_DISTRIBUTION_ID --paths "/*"
+$env:Path = "C:\Program Files\Amazon\AWSCLIV2;$env:Path"
+aws --version
 ```
 
-The identity check confirms which AWS account and role will receive the
-deployment. `--delete` removes files from the bucket that are no longer in
-`dist/`; verify the bucket variable before running it. CloudFront may take a few
-minutes to finish an invalidation. Open the distribution domain or your custom
-domain to verify the result.
+For a personal account, authenticate through the Management Console if allowed
+by the account policy. For an organization account, use its approved IAM
+Identity Center profile. If the account is school-managed, follow the
+administrator's approved method. Do not use root access keys or put credentials
+in this repository.
 
-### Optional next steps
+```powershell
+aws login --profile portfolio-deploy
+aws sts get-caller-identity --profile portfolio-deploy
+```
 
-- Add a GitHub Actions workflow to run lint/build on every pull request and
-  publish on merges to your chosen deployment branch. Store AWS access using
-  GitHub OIDC and an IAM role rather than long-lived access keys.
-- Add a custom 404 page and structured social preview metadata once your domain
-  and profile details are final.
-- Consider AWS Amplify Hosting instead if you prefer a managed Git-connected
-  build and deployment workflow over maintaining S3 and CloudFront separately.
+Check that the reported account/role is the intended one before continuing.
+
+### Part 1: Public S3 website exercise
+
+1. Use the bucket created for the assignment. Keep it dedicated to this site.
+   The class setup allows public access for this initial exercise.
+2. In the bucket's **Properties**, enable **Static website hosting** and set
+   `index.html` as the index document.
+3. Add this public-read bucket policy, replacing `your-unique-bucket-name`
+   with the bucket name. This makes every object in the bucket publicly
+   readable. Only upload files that are intended for public viewing; review the
+   draft resume in `dist/resume.pdf` first.
+
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Sid": "PublicReadGetObject",
+         "Effect": "Allow",
+         "Principal": "*",
+         "Action": "s3:GetObject",
+         "Resource": "arn:aws:s3:::your-unique-bucket-name/*"
+       }
+     ]
+   }
+   ```
+4. Build and sync the contents of `dist/` to the bucket:
+
+   ```powershell
+   npm run lint
+   npm run build
+   $env:AWS_PROFILE = "portfolio-deploy"
+   $env:S3_BUCKET = "your-unique-bucket-name"
+   aws s3 sync .\dist "s3://$env:S3_BUCKET/" --cache-control "public,max-age=300"
+   ```
+
+5. Test the bucket's **website endpoint** from the S3 Properties page. S3 website
+   endpoints use HTTP; this is for the initial class exercise.
+
+This sync leaves other bucket objects untouched, which is useful when the same
+bucket is also used for the assignment's versioning and SDK exercises. Confirm
+the bucket name before syncing. Old hashed build assets may remain after later
+deployments; they are harmless unless linked from the current `index.html`.
+
+### Part 2: Put CloudFront in front of S3
+
+Create a CloudFront distribution using the regular S3 bucket origin—not the S3
+website endpoint. Configure OAC and allow CloudFront to update the bucket
+policy. Set the default root object to `index.html`, use the recommended cache
+defaults, create the distribution, wait for it to deploy, and test its HTTPS
+domain. A custom domain and ACM certificate are optional; CloudFront requires
+the certificate in `us-east-1`.
+
+### Part 3: Secure the bucket
+
+After confirming the CloudFront URL works:
+
+1. Remove the public-read statement from the bucket policy.
+2. Turn on all four **Block public access** settings for the bucket.
+3. Keep the CloudFront OAC bucket-policy statement in place.
+4. Verify that CloudFront still serves the site and the S3 website endpoint no
+   longer allows direct access.
+
+The portfolio uses in-page anchors and does not need a routing fallback. If
+client-side routes are added later, configure CloudFront's S3 `403` and `404`
+responses to serve `/index.html` with a `200` response.
+
+### Parts 4 and 5: Other class tasks
+
+Follow the assignment for bucket versioning and lifecycle rules. Glacier
+Flexible Retrieval has a 90-day minimum storage duration; transitioning
+noncurrent versions after 30 days can incur charges.
+
+The CLI sync above deploys the website; it does not replace the assignment's
+JavaScript SDK upload/download/delete exercises. Use a separate test object for
+those scripts and never test deletion against live website files. The provided
+starter scripts are not part of this repository.

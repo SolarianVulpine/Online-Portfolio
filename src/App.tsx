@@ -1,4 +1,16 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, FileDown } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Braces,
+  Cloud,
+  Database,
+  Dices,
+  FileDown,
+  Palette,
+  Radio,
+  Sparkles,
+} from 'lucide-react'
 import { Button } from './components/ui/button'
 import personalPhoto from './assets/personalPhoto.jpg'
 import nameColorScreenshot from './assets/name2RGB.jpg'
@@ -11,10 +23,10 @@ const projects = [
   {
     number: '01',
     name: 'Name Color Generator',
-    category: 'C · Command line',
+    category: 'C / command line',
     description:
-      'A command-line tool that converts first, middle, and last names into RGB values and a matching hexadecimal color code, with selectable ASCII themes.',
-    tags: ['C', 'CLI', 'RGB'],
+      'A playful command-line utility that turns a name into RGB and hex color values, with selectable ASCII themes.',
+    tags: ['C', 'CLI', 'Color'],
     screenshots: [
       {
         src: nameColorScreenshot,
@@ -26,9 +38,9 @@ const projects = [
   {
     number: '02',
     name: 'Name2RGB Web Launch',
-    category: 'React · Web app',
+    category: 'React / web app',
     description:
-      'A browser-based version of the name-to-color tool, preserving its original conversion logic and adding theme selection, a live palette preview, and copyable color values.',
+      'A browser-based evolution of the original tool, with theme selection, a live palette preview, and copyable color values.',
     tags: ['React', 'Vite', 'TypeScript'],
     screenshots: [
       {
@@ -45,97 +57,130 @@ const projects = [
   },
   {
     number: '03',
-    name: 'The Workshop E-Commerce Project',
-    category: 'React · E-commerce',
+    name: 'The Workshop',
+    category: 'React / e-commerce',
     description:
-      'An e-commerce frontend project centered on product discovery, cart management, customer profiles, and order history.',
-    tags: ['React', 'TypeScript', 'E-commerce'],
+      'An e-commerce frontend focused on product discovery, cart management, customer profiles, and order history.',
+    tags: ['React', 'TypeScript', 'Product UI'],
     screenshots: [],
     githubUrl: 'https://github.com/SolarianVulpine/TheWorkshopFinalProject/blob/main/README.md',
   },
 ]
 
-const capabilities = [
-  'Product design',
-  'Frontend engineering',
-  'Design systems',
-  'Creative direction',
+const skillGroups = [
+  {
+    icon: Braces,
+    title: 'Interface',
+    skills: 'React · TypeScript · JavaScript · Vite · Tailwind CSS · HTML/CSS',
+  },
+  {
+    icon: Database,
+    title: 'Back-end & data',
+    skills: 'Node.js · Express · REST APIs · PostgreSQL · MySQL · Prisma',
+  },
+  {
+    icon: Cloud,
+    title: 'Cloud & delivery',
+    skills: 'AWS · Azure · GCP · Docker · GitHub · Dev Containers',
+  },
+  {
+    icon: Palette,
+    title: 'Also in the toolkit',
+    skills: 'C · C# · Blazor/Razor · Swagger · shadcn/ui',
+  },
+]
+
+const interests = [
+  { icon: Palette, label: 'Illustration & character design' },
+  { icon: Dices, label: 'D&D, campaign notes & worldbuilding' },
+  { icon: Radio, label: 'Streaming & community tools' },
+  { icon: Sparkles, label: 'Games, systems & small experiments' },
 ]
 
 function App() {
   return (
     <div className="site-shell">
-      <header className="site-header">
+      <header className="site-header section-wrap">
         <a aria-label="Torin Teale, home" className="wordmark" href="#home">
-          <span className="wordmark-mark">t.</span>
-          <span>Torin Teale</span>
+          <span aria-hidden="true" className="wordmark-mark">TT</span>
+          <span>TORIN TEALE</span>
         </a>
         <nav aria-label="Main navigation" className="main-nav">
-          <a href="#work">Work</a>
+          <a href="#work">Projects</a>
+          <a href="#toolkit">Toolkit</a>
           <a href="#about">About</a>
-          <a href="#resume">Resume</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a className="availability" href="#contact">
-          <span aria-hidden="true" className="availability-dot" />
-          <span>Designer &amp; developer</span>
-        </a>
+        <span className="header-status">
+          <span aria-hidden="true" className="status-light" />
+          CREATIVE TECHNOLOGIST
+        </span>
       </header>
 
       <main>
         <section aria-labelledby="hero-title" className="hero section-wrap" id="home">
           <div className="hero-copy">
-            <p className="eyebrow"><span>Independent designer &amp; developer</span></p>
+            <p className="eyebrow"><span className="eyebrow-mark">01</span> FULL-STACK DEVELOPER · VISUAL THINKER</p>
             <h1 id="hero-title">
-              Making digital
+              Thoughtful
               <br />
-              feel a little more
+              systems.
               <br />
-              <span className="serif-accent">human.</span>
+              <span className="hero-accent">A little wonder.</span>
             </h1>
-            <div className="hero-bottom">
-              <p className="hero-intro">
-                I’m Torin — a designer and developer partnering with thoughtful people
-                to turn ambitious ideas into useful, beautiful things.
-              </p>
+            <p className="hero-intro">
+              I’m Torin — a full-stack developer who brings backend structure
+              and a visual designer’s eye to useful, human-friendly software.
+            </p>
+            <div className="hero-actions">
               <Button asChild size="lg">
-                <a href="#work">
-                  Explore selected work <ArrowDown aria-hidden="true" size={16} />
-                </a>
+                <a href="#work">Explore projects <ArrowDown aria-hidden="true" size={16} /></a>
               </Button>
+              <a className="text-link" href="#about">
+                Get to know me <ArrowRight aria-hidden="true" size={15} />
+              </a>
             </div>
           </div>
-          <div aria-hidden="true" className="hero-art">
-            <div className="art-orbit orbit-one" />
-            <div className="art-orbit orbit-two" />
-            <div className="art-sun" />
-            <div className="art-caption">
-              <span>Curiosity,</span>
-              <span>made tangible.</span>
+
+          <div aria-label="Developer console illustration" className="console-art" role="img">
+            <div className="console-topline">
+              <span>FIELD NOTES / 2026</span>
+              <span className="console-live"><i /> ONLINE</span>
             </div>
-            <span className="art-index">FIG. 01 — 2025</span>
+            <div className="console-orbit orbit-a" />
+            <div className="console-orbit orbit-b" />
+            <div aria-hidden="true" className="console-core"><span>TT</span></div>
+            <div className="console-coordinates">36° 09' 43.8&quot; N<br />95° 59' 07.2&quot; W</div>
+            <div className="console-caption">
+              <span>Curiosity</span>
+              <strong>is a good<br />starting point.</strong>
+            </div>
+            <div className="console-index">FIG. 001 <span>BUILT WITH INTENTION</span></div>
           </div>
-          <div aria-label="Scroll to selected work" className="hero-scroll">
-            <span>Scroll to explore</span><span className="scroll-line" />
+
+          <div aria-hidden="true" className="hero-bottomline">
+            <span>DESIGN · CODE · CURIOSITY</span>
+            <span className="bottomline-rule" />
+            <span>TULSA, OK / OPEN TO REMOTE</span>
           </div>
         </section>
 
         <section aria-labelledby="work-title" className="work-section section-wrap" id="work">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">A few things I’ve built</p>
-              <h2 id="work-title">Selected work<span className="heading-period">.</span></h2>
+              <p className="eyebrow"><span className="eyebrow-mark">02</span> SELECTED TRANSMISSIONS</p>
+              <h2 id="work-title">Things I’ve made<span className="heading-accent">_</span></h2>
             </div>
-            <span className="section-count">( C · REACT · E-COMMERCE )</span>
+            <p className="section-aside">A few experiments in turning<br />ideas into something real.</p>
           </div>
 
           <div className="project-list">
             {projects.map((project) => (
               <article className="project-card" key={project.number}>
-                <div className="project-visual">
-                  <span className="project-number">{project.number}</span>
+                <div className={`project-visual${project.screenshots.length === 0 ? ' project-visual-placeholder' : ''}`}>
+                  <span className="project-number">/{project.number}</span>
                   {project.screenshots.length > 0 ? (
-                    <div className={`project-screenshots ${project.screenshots.length > 1 ? 'has-secondary' : ''}`}>
+                    <div className={`project-screenshots${project.screenshots.length > 1 ? ' has-secondary' : ''}`}>
                       {project.screenshots.map((screenshot, index) => (
                         <img
                           alt={screenshot.alt}
@@ -146,8 +191,10 @@ function App() {
                       ))}
                     </div>
                   ) : (
-                    <div aria-label="Project screenshot not provided yet" className="project-screenshot-missing" role="img">
-                      <span>Project screenshot needed</span>
+                    <div aria-label="Preview not available yet" className="workshop-preview" role="img">
+                      <span className="workshop-grid" />
+                      <span className="workshop-label">THE<br /><strong>WORKSHOP</strong></span>
+                      <span className="workshop-caption">PRODUCT INTERFACE / PREVIEW PENDING</span>
                     </div>
                   )}
                 </div>
@@ -157,60 +204,79 @@ function App() {
                     <span>{project.category}</span>
                   </div>
                   <p>{project.description}</p>
+                  <div className="tag-list" aria-label={`${project.name} technologies`}>
+                    {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                  </div>
                   <div aria-label={`${project.name} links`} className="project-links">
                     <a href={project.githubUrl} rel="noreferrer" target="_blank">
-                      GitHub README <ArrowUpRight aria-hidden="true" size={14} />
+                      View project notes <ArrowUpRight aria-hidden="true" size={14} />
                     </a>
-                    {project.liveUrl ? (
+                    {project.liveUrl && (
                       <a href={project.liveUrl} rel="noreferrer" target="_blank">
-                        Live project <ArrowUpRight aria-hidden="true" size={14} />
+                        Try the live app <ArrowUpRight aria-hidden="true" size={14} />
                       </a>
-                    ) : (
-                      <span className="project-no-live">No live demo</span>
                     )}
                   </div>
-                  <ul aria-label={`${project.name} disciplines`} className="tag-list">
-                    {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                  </ul>
                 </div>
               </article>
             ))}
           </div>
         </section>
 
-        <section aria-labelledby="about-title" className="about-section" id="about">
-          <div className="section-wrap about-grid">
-            <div>
-              <p className="eyebrow">A little about me</p>
-              <h2 id="about-title">
-                Good work lives
-                <br />
-                <span className="serif-accent">between</span> disciplines.
-              </h2>
-              <img
-                alt="Torin Teale"
-                className="about-photo"
-                src={personalPhoto}
-              />
+        <section aria-labelledby="toolkit-title" className="toolkit-section" id="toolkit">
+          <div className="section-wrap">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow"><span className="eyebrow-mark">03</span> CURRENT TOOLKIT</p>
+                <h2 id="toolkit-title">A useful mix<span className="heading-accent">_</span></h2>
+              </div>
+              <p className="section-aside">Comfortable across the stack,<br />curious about what’s next.</p>
             </div>
-            <div className="about-copy">
-              <p className="about-lede">
-                I’m Torin Teale, a designer and developer focused on making digital
-                experiences feel clear, thoughtful, and human.
-              </p>
-              <p>
-                I bring design and technology into the same conversation — early,
-                often, and with an open mind. I care about the details, the people
-                behind the pixels, and the difference good design can make.
-              </p>
-              <ul aria-label="Capabilities" className="capability-list">
-                {capabilities.map((capability) => (
-                  <li key={capability}><span aria-hidden="true">↗</span>{capability}</li>
+            <div className="skill-grid">
+              {skillGroups.map(({ icon: Icon, title, skills }, index) => (
+                <article className="skill-card" key={title}>
+                  <div className="skill-card-top">
+                    <span className="skill-index">0{index + 1} / 04</span>
+                    <Icon aria-hidden="true" size={19} strokeWidth={1.6} />
+                  </div>
+                  <h3>{title}</h3>
+                  <p>{skills}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="about-title" className="about-section section-wrap" id="about">
+          <div className="about-photo-wrap">
+            <img alt="Torin Teale" className="about-photo" src={personalPhoto} />
+            <span className="photo-caption">THE HUMAN BEHIND THE TERMINAL</span>
+          </div>
+          <div className="about-copy">
+            <p className="eyebrow"><span className="eyebrow-mark">04</span> A BIT ABOUT ME</p>
+            <h2 id="about-title">Builder by trade.<br /><span>Artist at heart.</span></h2>
+            <p className="about-lede">
+              I’m studying full-stack development at Atlas School in Tulsa,
+              learning to take ideas from data models and APIs all the way to
+              polished, accessible interfaces.
+            </p>
+            <p>
+              Before code, I spent time troubleshooting technology, improving
+              day-to-day processes, and making art for people. That mix keeps me
+              focused on how software feels to use—not just how it works.
+            </p>
+            <div className="about-principles">
+              <span>Clear communication</span>
+              <span>Thoughtful details</span>
+              <span>Room to focus</span>
+            </div>
+            <div className="interests-block">
+              <p className="eyebrow">WHEN I LOG OFF</p>
+              <ul className="interest-list">
+                {interests.map(({ icon: Icon, label }) => (
+                  <li key={label}><Icon aria-hidden="true" size={16} />{label}</li>
                 ))}
               </ul>
-              <a className="text-link" href="#contact">
-                A bit more about how I work <ArrowRight aria-hidden="true" size={16} />
-              </a>
             </div>
           </div>
         </section>
@@ -218,28 +284,29 @@ function App() {
         <section aria-labelledby="resume-title" className="resume-section section-wrap" id="resume">
           <div className="resume-panel">
             <div>
-              <p className="eyebrow">Draft resume · PDF</p>
-              <h2 id="resume-title">A little more about my path.</h2>
+              <p className="eyebrow">MORE CONTEXT / PDF</p>
+              <h2 id="resume-title">Want the full picture?</h2>
               <p className="resume-description">
-                Download my current draft resume for an overview of my experience
-                and skills.
+                My current draft resume brings together the projects, skills, and
+                experience behind this portfolio.
               </p>
             </div>
             <Button asChild size="lg" variant="outline">
-              <a download href="/resume.pdf">
-                Download resume <FileDown aria-hidden="true" size={17} />
-              </a>
+              <a download href="/resume.pdf">Download resume <FileDown aria-hidden="true" size={17} /></a>
             </Button>
           </div>
         </section>
 
         <section aria-labelledby="contact-title" className="contact-section section-wrap" id="contact">
-          <p className="eyebrow">Have a good one in mind?</p>
+          <p className="eyebrow"><span className="eyebrow-mark">05</span> OPEN CHANNEL</p>
           <div className="contact-line">
-            <h2 id="contact-title">Let’s make it <span className="serif-accent">matter.</span></h2>
+            <div>
+              <h2 id="contact-title">Let’s build<br /><span>something useful.</span></h2>
+              <p>Have an interesting problem or a good idea? I’d love to hear about it.</p>
+            </div>
             <Button asChild size="lg">
               <a href="https://github.com/SolarianVulpine" rel="noreferrer" target="_blank">
-                Connect on GitHub <ArrowUpRight aria-hidden="true" size={17} />
+                Find me on GitHub <ArrowUpRight aria-hidden="true" size={16} />
               </a>
             </Button>
           </div>
@@ -247,14 +314,12 @@ function App() {
       </main>
 
       <footer className="site-footer section-wrap">
-        <a aria-label="Torin Teale, back to top" className="wordmark footer-wordmark" href="#home">
-          <span className="wordmark-mark">t.</span><span>Torin Teale</span>
+        <a aria-label="Torin Teale, back to top" className="wordmark" href="#home">
+          <span aria-hidden="true" className="wordmark-mark">TT</span>
+          <span>TORIN TEALE</span>
         </a>
-        <span className="footer-note">Thoughtfully made, wherever you are.</span>
-        <div className="social-links">
-          <a aria-label="GitHub profile" href="https://github.com/SolarianVulpine" rel="noreferrer" target="_blank"><span aria-hidden="true" className="social-mark">gh</span></a>
-        </div>
-        <span className="copyright">© {currentYear} Torin Teale</span>
+        <span className="footer-note">Made with curiosity, in Tulsa.</span>
+        <span className="copyright">© {currentYear} / END OF TRANSMISSION</span>
       </footer>
     </div>
   )

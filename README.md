@@ -1,21 +1,21 @@
 # Torin Teale — Portfolio
 
-An in-progress personal portfolio built with React, TypeScript, Vite, Tailwind
-CSS, and shadcn/ui-style components.
+A personal portfolio built with React, TypeScript, Vite, Tailwind CSS, and
+shadcn/ui-style components.
 
 ## Status
 
-- Personal introduction and portrait are in place.
-- Three projects are listed with GitHub README links and available screenshots.
-- Name2RGB Web Launch includes a live demo link.
-- A draft resume PDF is available to download.
-- The Workshop E-Commerce Project still needs a screenshot.
-- Contact currently points to the GitHub profile; a public email can be added
-  later.
-- AWS hosting has not been configured or deployed.
+- The site presents Torin as a creative technologist, with a retro sci-fi
+  visual style, personal introduction, and portrait.
+- Three projects are listed with GitHub README links; two have screenshots and
+  Name2RGB Web Launch includes a live demo.
+- The Workshop project still needs a screenshot and has no live demo.
+- The downloadable resume is a draft; contact currently points to GitHub.
+- AWS resources have not been created and the site has not been deployed.
 
-This is an incomplete project and project content may need further review and
-personalization before use as a final professional portfolio.
+Review project details and replace the draft resume before a public launch. See
+[INSTRUCTIONS.md](./INSTRUCTIONS.md) for the private S3 + CloudFront deployment
+steps.
 
 ## Selected projects
 
@@ -65,6 +65,4 @@ npm run lint
 npm run build
 ```
 
-The static production site is written to `dist/`. See
-[INSTRUCTIONS.md](./INSTRUCTIONS.md) for customization and the AWS S3 +
-CloudFront deployment walkthrough.
+The static production site is written to `dist/`.
